@@ -1,0 +1,439 @@
+{
+  "name": "TabularFarmacia",
+  "compatibilityLevel": 1600,
+  "model": {
+    "name": "Modelo",
+    "culture": "es-ES",
+    "dataSources": [
+      {
+        "type": "structured",
+        "name": "SQL/DESKTOP-J0NL7FU;DWFarmacia",
+        "connectionDetails": {
+          "protocol": "tds",
+          "address": {
+            "server": "DESKTOP-J0NL7FU",
+            "database": "DWFarmacia"
+          },
+          "authentication": null,
+          "query": null
+        },
+        "credential": {
+          "AuthenticationKind": "UsernamePassword",
+          "kind": "SQL",
+          "path": "desktop-j0nl7fu;DWFarmacia",
+          "Username": "sa",
+          "EncryptConnection": false
+        }
+      }
+    ],
+    "tables": [
+      {
+        "name": "vw_DimCliente",
+        "columns": [
+          {
+            "name": "ClienteKey",
+            "dataType": "int64",
+            "sourceColumn": "ClienteKey"
+          },
+          {
+            "name": "CòdigoCliente",
+            "dataType": "string",
+            "sourceColumn": "CòdigoCliente"
+          },
+          {
+            "name": "Nombres",
+            "dataType": "string",
+            "sourceColumn": "Nombres"
+          },
+          {
+            "name": "Apellido1",
+            "dataType": "string",
+            "sourceColumn": "Apellido1"
+          },
+          {
+            "name": "Apellido2",
+            "dataType": "string",
+            "sourceColumn": "Apellido2"
+          },
+          {
+            "name": "Direccion",
+            "dataType": "string",
+            "sourceColumn": "Direccion"
+          },
+          {
+            "name": "Telefono",
+            "dataType": "string",
+            "sourceColumn": "Telefono"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/DESKTOP-J0NL7FU;DWFarmacia\",",
+                "    dbo_vw_DimCliente = Source{[Schema=\"dbo\",Item=\"vw_DimCliente\"]}[Data]",
+                "in",
+                "    dbo_vw_DimCliente"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "vw_DimFactVentas",
+        "columns": [
+          {
+            "name": "Venta Key",
+            "dataType": "int64",
+            "sourceColumn": "Venta Key"
+          },
+          {
+            "name": "FechaKey",
+            "dataType": "int64",
+            "sourceColumn": "FechaKey"
+          },
+          {
+            "name": "ClienteKey",
+            "dataType": "int64",
+            "sourceColumn": "ClienteKey"
+          },
+          {
+            "name": "ProductoKey",
+            "dataType": "int64",
+            "sourceColumn": "ProductoKey"
+          },
+          {
+            "name": "SucursalKey",
+            "dataType": "int64",
+            "sourceColumn": "SucursalKey"
+          },
+          {
+            "name": "TipoFacturaKey",
+            "dataType": "int64",
+            "sourceColumn": "TipoFacturaKey"
+          },
+          {
+            "name": "Cantidad",
+            "dataType": "int64",
+            "sourceColumn": "Cantidad"
+          },
+          {
+            "name": "Precio",
+            "dataType": "double",
+            "sourceColumn": "Precio"
+          },
+          {
+            "name": "Iva",
+            "dataType": "double",
+            "sourceColumn": "Iva"
+          },
+          {
+            "name": "Descuento",
+            "dataType": "double",
+            "sourceColumn": "Descuento"
+          },
+          {
+            "name": "_SourceOrderLine",
+            "dataType": "string",
+            "sourceColumn": "_SourceOrderLine"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/DESKTOP-J0NL7FU;DWFarmacia\",",
+                "    dbo_vw_DimFactVentas = Source{[Schema=\"dbo\",Item=\"vw_DimFactVentas\"]}[Data]",
+                "in",
+                "    dbo_vw_DimFactVentas"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Suma de Precio",
+            "expression": "SUM([Precio])"
+          },
+          {
+            "name": "Máximo de Cantidad",
+            "expression": "MAX([Cantidad])"
+          },
+          {
+            "name": "Suma de Cantidad",
+            "expression": "SUM([Cantidad])"
+          },
+          {
+            "name": "Mínimo de Precio",
+            "expression": "MIN([Precio])"
+          }
+        ]
+      },
+      {
+        "name": "vw_DimFecha",
+        "columns": [
+          {
+            "name": "FechaKey",
+            "dataType": "int64",
+            "sourceColumn": "FechaKey"
+          },
+          {
+            "name": "Fecha",
+            "dataType": "dateTime",
+            "sourceColumn": "Fecha"
+          },
+          {
+            "name": "Mes",
+            "dataType": "int64",
+            "sourceColumn": "Mes"
+          },
+          {
+            "name": "Dia",
+            "dataType": "int64",
+            "sourceColumn": "Dia"
+          },
+          {
+            "name": "NombreDia",
+            "dataType": "string",
+            "sourceColumn": "NombreDia"
+          },
+          {
+            "name": "NombreDiaCorto",
+            "dataType": "string",
+            "sourceColumn": "NombreDiaCorto"
+          },
+          {
+            "name": "Mes_Num",
+            "dataType": "int64",
+            "sourceColumn": "Mes_Num"
+          },
+          {
+            "name": "Mes_Nom",
+            "dataType": "string",
+            "sourceColumn": "Mes_Nom"
+          },
+          {
+            "name": "Anio_Num",
+            "dataType": "int64",
+            "sourceColumn": "Anio_Num"
+          },
+          {
+            "name": "Anio_Nom",
+            "dataType": "string",
+            "sourceColumn": "Anio_Nom"
+          },
+          {
+            "name": "Semana_Nom",
+            "dataType": "string",
+            "sourceColumn": "Semana_Nom"
+          },
+          {
+            "name": "Semana_Num",
+            "dataType": "int64",
+            "sourceColumn": "Semana_Num"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/DESKTOP-J0NL7FU;DWFarmacia\",",
+                "    dbo_vw_DimFecha = Source{[Schema=\"dbo\",Item=\"vw_DimFecha\"]}[Data]",
+                "in",
+                "    dbo_vw_DimFecha"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "vw_DimProducto",
+        "columns": [
+          {
+            "name": "ProductoKey",
+            "dataType": "int64",
+            "sourceColumn": "ProductoKey"
+          },
+          {
+            "name": "CòdigoProducto",
+            "dataType": "string",
+            "sourceColumn": "CòdigoProducto"
+          },
+          {
+            "name": "DescripcionDelProducto",
+            "dataType": "string",
+            "sourceColumn": "DescripcionDelProducto"
+          },
+          {
+            "name": "UnidadDeMedida",
+            "dataType": "string",
+            "sourceColumn": "UnidadDeMedida"
+          },
+          {
+            "name": "presentaciòn",
+            "dataType": "string",
+            "sourceColumn": "presentaciòn"
+          },
+          {
+            "name": "Categoria",
+            "dataType": "string",
+            "sourceColumn": "Categoria"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/DESKTOP-J0NL7FU;DWFarmacia\",",
+                "    dbo_vw_DimProducto = Source{[Schema=\"dbo\",Item=\"vw_DimProducto\"]}[Data]",
+                "in",
+                "    dbo_vw_DimProducto"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "vw_DimSucursal",
+        "columns": [
+          {
+            "name": "SucursalKey",
+            "dataType": "int64",
+            "sourceColumn": "SucursalKey"
+          },
+          {
+            "name": "CòdigoSucursal",
+            "dataType": "string",
+            "sourceColumn": "CòdigoSucursal"
+          },
+          {
+            "name": "NombreSucursal",
+            "dataType": "string",
+            "sourceColumn": "NombreSucursal"
+          },
+          {
+            "name": "Municipio",
+            "dataType": "string",
+            "sourceColumn": "Municipio"
+          },
+          {
+            "name": "Departamento",
+            "dataType": "string",
+            "sourceColumn": "Departamento"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/DESKTOP-J0NL7FU;DWFarmacia\",",
+                "    dbo_vw_DimSucursal = Source{[Schema=\"dbo\",Item=\"vw_DimSucursal\"]}[Data]",
+                "in",
+                "    dbo_vw_DimSucursal"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "vw_DimTipoFactura",
+        "columns": [
+          {
+            "name": "TipoFacturaKey",
+            "dataType": "int64",
+            "sourceColumn": "TipoFacturaKey"
+          },
+          {
+            "name": "CòdigodeTipoFactura",
+            "dataType": "string",
+            "sourceColumn": "CòdigodeTipoFactura"
+          },
+          {
+            "name": "Descripcion",
+            "dataType": "string",
+            "sourceColumn": "Descripcion"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/DESKTOP-J0NL7FU;DWFarmacia\",",
+                "    dbo_vw_DimTipoFactura = Source{[Schema=\"dbo\",Item=\"vw_DimTipoFactura\"]}[Data]",
+                "in",
+                "    dbo_vw_DimTipoFactura"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "bb685cb7-0664-4b45-8393-b53467c74192",
+        "fromTable": "vw_DimFactVentas",
+        "fromColumn": "ClienteKey",
+        "toTable": "vw_DimCliente",
+        "toColumn": "ClienteKey"
+      },
+      {
+        "name": "66a31303-3332-4ccf-bafb-f6aa3063daaa",
+        "fromTable": "vw_DimFactVentas",
+        "fromColumn": "SucursalKey",
+        "toTable": "vw_DimSucursal",
+        "toColumn": "SucursalKey"
+      },
+      {
+        "name": "31b49c7b-6809-4b15-8806-4d36b6f87573",
+        "fromTable": "vw_DimFactVentas",
+        "fromColumn": "ProductoKey",
+        "toTable": "vw_DimProducto",
+        "toColumn": "ProductoKey"
+      },
+      {
+        "name": "1dd53648-cd38-4004-8dbb-1f490cf0a6be",
+        "fromTable": "vw_DimFactVentas",
+        "fromColumn": "FechaKey",
+        "toTable": "vw_DimFecha",
+        "toColumn": "FechaKey"
+      },
+      {
+        "name": "eb929787-1345-46a9-904f-aa6866d0071d",
+        "fromTable": "vw_DimFactVentas",
+        "fromColumn": "TipoFacturaKey",
+        "toTable": "vw_DimTipoFactura",
+        "toColumn": "TipoFacturaKey"
+      }
+    ],
+    "annotations": [
+      {
+        "name": "ClientCompatibilityLevel",
+        "value": "700"
+      }
+    ]
+  }
+}
